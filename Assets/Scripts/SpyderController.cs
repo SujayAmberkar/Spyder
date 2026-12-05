@@ -25,6 +25,9 @@ public class SpyderController : MonoBehaviour
     public float stepDuration = 0.2f;
 
     public float stepThreshold = 0.3f;
+    public float breathingAmplitude = 0.5f;
+    public float breathingFrequency = 1f;
+    public float bodyHeightOffset = 0.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -44,6 +47,7 @@ public class SpyderController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        
         for(int i=0;i<ikTargets.Length;i++)
         {
             RaycastHit hit;
@@ -58,7 +62,7 @@ public class SpyderController : MonoBehaviour
             Debug.DrawRay(homeTransforms[i].position + new Vector3(0,rayStartHeight,0), Vector3.down, Color.yellow);
         }
 
-        float bodyPosition = BodyYPos();
+        float bodyPosition = BodyYPos() + bodyHeightOffset;
         transform.position = Vector3.Lerp(transform.position, new Vector3(transform.position.x, bodyPosition, transform.position.z), Time.fixedDeltaTime * 5f);
     }
 
@@ -70,6 +74,8 @@ public class SpyderController : MonoBehaviour
         {
             center += leg.position;
         }
-        return center.y / ikTargets.Length;
+        float averageY = center.y / ikTargets.Length;
+        averageY += Mathf.Sin(Time.time * breathingFrequency) * breathingAmplitude; // Add a sine wave for a subtle up and down motion
+        return averageY;
     }
 }
