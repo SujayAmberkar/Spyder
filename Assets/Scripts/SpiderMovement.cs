@@ -50,7 +50,7 @@ public class SpiderMovement : MonoBehaviour
         {
             actualTargetPosition = new Vector3(targetPosition.x, transform.position.y, targetPosition.z);
             transform.position = Vector3.MoveTowards(transform.position, actualTargetPosition, moveSpeed * Time.deltaTime);
-            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.LookRotation(actualTargetPosition - transform.position), moveSpeed * Time.deltaTime); // Rotate to face the target
+            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.LookRotation(Vector3.ProjectOnPlane(actualTargetPosition - transform.position,transform.up) , transform.up), moveSpeed * Time.deltaTime); // Rotate to face the target
             yield return null;
         }
         isMoving = false;
